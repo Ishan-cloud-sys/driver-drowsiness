@@ -1,0 +1,28 @@
+# Vehicle presets. A vehicle type is only a preset for these flags (see docs/diagrams/E_cabin_context_a3.svg).
+#   others_present       P1  can anyone else in the cabin be disturbed by a loud alert?
+#   second_driver        P2  is another qualified person on board who can be told?
+#   overhearing_harmful  P3  does an alert heard by others cause harm of its own?
+#   has_dispatch         a dispatch desk can be notified (enables CRITICAL)
+#   private_output       a genuinely private speaker exists (otherwise 'private' = low volume)
+# Only claim has_dispatch / private_output when the equipment really exists: claiming it removes the cabin fallback.
+default: unset_private
+
+profiles:
+  unset_private:       # nobody configured this vehicle: private first, SEVERE still falls back to cabin audio
+    {others_present: true, second_driver: false, overhearing_harmful: true}
+  solo_goods_truck:
+    {others_present: false, second_driver: false, overhearing_harmful: false}
+  goods_truck_team:
+    {others_present: true, second_driver: true, overhearing_harmful: false}
+  ambulance_patient:
+    {others_present: true, second_driver: true, overhearing_harmful: true, has_dispatch: true}
+  ambulance_empty:
+    {others_present: false, second_driver: true, overhearing_harmful: false, has_dispatch: true}
+  bus:
+    {others_present: true, second_driver: false, overhearing_harmful: true}
+  school_bus:
+    {others_present: true, second_driver: false, overhearing_harmful: true}
+  taxi_passenger:
+    {others_present: true, second_driver: false, overhearing_harmful: true}
+  taxi_empty:
+    {others_present: false, second_driver: false, overhearing_harmful: false}

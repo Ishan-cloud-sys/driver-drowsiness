@@ -1,0 +1,17 @@
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.8,<1.9   # models/bundle.joblib was saved with 1.8
+matplotlib>=3.7
+pyyaml>=6.0
+joblib>=1.3
+opencv-python>=4.8
+mediapipe>=0.10.14
+# optional offline voice prompts
+pyttsx3>=2.90
+# dev
+pytest>=7.4
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+httpx>=0.27

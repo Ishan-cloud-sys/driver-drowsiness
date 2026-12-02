@@ -1,0 +1,148 @@
+# Packaged defaults. Every key can be overridden with --config my.yaml; unknown keys are rejected.
+extraction:
+  fps: 30.0
+  pose_every: 3
+  use_pose: true
+  models_dir: models
+  max_width: 640
+window:
+  length_s: 3.0
+  stride_s: 1.5
+eyes:
+  fixed_open_ear: 0.3
+  fixed_closed_ear: 0.2
+  closed_frac: 0.5
+  valid_min: 0.0
+  valid_max: 0.6
+  microsleep_s: 1.0
+  fixed_grid:
+  - 0.12
+  - 0.15
+  - 0.18
+  - 0.2
+  - 0.22
+  - 0.25
+  - 0.28
+blink:
+  start_level: 0.8
+  min_depth: 0.4
+  max_blink_s: 2.0
+  max_gap_s: 0.1
+  slow_blink_s: 0.4
+  hard_squint: 0.5
+  context_s: 30.0
+head:
+  drop_deg: 12.0
+  fixed_head_above: 0.85
+head_move:
+  enabled: true
+  nod_deg: 15.0
+  nod_min_s: 0.25
+  down_s: 2.0
+  down_severe_s: 5.0
+  turn_deg: 30.0
+  away_s: 2.5
+  tilt_deg: 20.0
+  tilt_s: 2.5
+  release_frac: 0.6
+  smooth_s: 0.15
+  max_gap_s: 0.5
+  lost_hold_s: 12.0
+  context_s: 60.0
+  nods_mild: 3
+  nods_moderate: 5
+  notice_repeat_s: 8.0
+behaviour:
+  hand_face_dist: 0.6
+  hand_min_vis: 0.5
+  hand_min_s: 0.3
+  shake_pp_deg: 15.0
+  shake_window_s: 0.8
+  shift_delta: 0.15
+  shift_window_s: 1.0
+  refractory_s: 1.5
+  context_s: 30.0
+mouth:
+  yawn_mar: 0.55
+  yawn_min_s: 1.0
+reference:
+  mode: adaptive
+  history_s: 120.0
+  open_percentile: 90.0
+  min_history_s: 20.0
+  pitch_history_s: 300.0
+  norm_method: median_iqr
+  norm_history_windows: 240
+  norm_min_windows: 12
+  scale_floor: 0.05
+  enrol_s: 60.0
+model:
+  kind: logistic
+  C: 1.0
+  inner_folds: 5
+  use_z: false
+quality:
+  blind_face_frac: 0.3
+  degraded_eye_frac: 0.6
+alerts:
+  target_fpr:
+    mild: 0.1
+    late: 0.05
+    moderate: 0.03
+    severe: 0.005
+  degraded_fpr_scale: 0.5
+  persist:
+    mild: 2
+    moderate: 2
+    severe: 3
+  clear_windows: 3
+  critical_after_s: 20.0
+  ack_repeat_s: 8.0
+  log_every_s: 3.0
+evaluation:
+  warmup_s: 60.0
+  pos_labels:
+  - '10'
+  neg_labels:
+  - '0'
+  earliness_labels:
+  - '10'
+  - prog
+  baseline_persist: 2
+  seed: 7
+  n_boot: 300
+  window_lengths_s:
+  - 2.0
+  - 3.0
+  - 5.0
+pretrip:
+  discard_s: 10.0
+  capture_s: 60.0
+  extended_s: 90.0
+  min_blinks: 8
+  quality_s: 3.0
+  min_face_frac: 0.9
+  brightness_range:
+  - 50.0
+  - 220.0
+  face_width_range:
+  - 0.15
+  - 0.6
+  max_frontal_deg: 25.0
+  history_sessions: 30
+  min_sessions: 3
+  slot_hours: 4
+  min_slot_sessions: 3
+  weights:
+    reopen: 0.4
+    openness: 0.25
+    rate: 0.2
+    head: 0.15
+  caution_at: 1.0
+  not_fit_at: 2.0
+  outlier_z: 4.0
+report:
+  min_full_mode_frac: 0.6
+  k_anonymity: 3
+  slot_hours: 4
+  episode_merge_s: 120.0
